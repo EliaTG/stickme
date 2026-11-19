@@ -46,6 +46,7 @@ const MotionDialogContext = createContext<MotionDialogContextProps>({
 
 const MotionDialog: React.FC<MotionDialogProps> = ({
     animation = "ripple",
+    onOpenChange: onOpenChangeProp,
     ...props
 }) => {
     const { open, onOpenChange, isAnimating } = useMotionDialog();
@@ -56,10 +57,13 @@ const MotionDialog: React.FC<MotionDialogProps> = ({
         >
             <AnimatePresence mode="sync">
                 <DialogPrimitive.Root
+                    {...props}
                     data-slot="motion-dialog"
                     open={open}
-                    onOpenChange={onOpenChange}
-                    {...props}
+                    onOpenChange={(nextOpen) => {
+                        onOpenChange(nextOpen);
+                        onOpenChangeProp?.(nextOpen);
+                    }}
                 />
             </AnimatePresence>
         </MotionDialogContext.Provider>
