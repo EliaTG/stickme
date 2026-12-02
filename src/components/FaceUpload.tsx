@@ -63,9 +63,9 @@ export default function FaceUpload(){
             }}
         >
             <MotionDialogTrigger asChild>
-                <button type="button" className="flex items-center rounded-full bg-[#F7F5F0] px-4 py-3 text-sm text-[#24211F]">
+                <button type="button" className="flex h-11 w-[138px] shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#F7F5F0] px-4 text-sm text-[#24211F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto">
                     <Plus size={16} aria-hidden="true" />
-                    <h3 className="ml-2 items-center">Add face</h3>
+                    <span>Add face</span>
                 </button>
             </MotionDialogTrigger>
             <MotionDialogContent className="rounded-[22px] border border-neutral-200 bg-[#FAFAFA] p-6 text-left shadow-none">
@@ -125,6 +125,14 @@ export default function FaceUpload(){
                 )}
                 </MotionDialogBody>
                 <MotionDialogFooter>
+                    {step === "upload" && !previewUrl && (
+                        <label
+                            htmlFor={inputId}
+                            className=" flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-[#24211F] px-5 py-3 text-sm text-white"
+                        >
+                            Choose image
+                        </label>
+                    )}
                     {step === "upload" && previewUrl && !error && (
                     <button
                         type="button"
@@ -134,18 +142,26 @@ export default function FaceUpload(){
                         Continue
                     </button>
                     )}
-
-                {/* Button para regresar */}
-                    {step === "edit" && (
-                    <button
+                    {/* Button para regresar */}
+                   {step === "edit" && (
+                    <div className="flex w-full gap-3">
+                        <button
                         type="button"
                         onClick={() => setStep("upload")}
-                        className="min-h-11 w-full cursor-pointer rounded-full bg-neutral-200 px-5 py-3 text-sm text-neutral-900"
-                    >
+                        className="min-h-11 flex-1 cursor-pointer rounded-full bg-neutral-200 px-5 py-3 text-sm text-neutral-900"
+                        >
                         Back
-                    </button>
-                    )}
+                        </button>
 
+                        <button
+                        type="button"
+                        onClick={() => setStep("upload")}
+                        className="min-h-11 flex-[2.5] cursor-pointer rounded-full bg-[#24211F] px-5 py-3 text-sm text-white"
+                        >
+                        Use this face
+                        </button>
+                    </div>
+                    )}
                 </MotionDialogFooter>
                 {error && (
                 <p role="alert" className="mt-2 text-sm text-red-600">

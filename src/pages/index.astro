@@ -1,15 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header';
-import ControlBar from '../components/ControlBar';
-import Character from '../components/Character';
+import StickMe from '../components/StickMe';
 ---
 
 <Layout>
   <main>
-    <!-- <StickMe client:load /> -->
     <Header client:load/>
-    <Character client:load/>
-    <ControlBar client:load/>
+    <StickMe client:load/>
   </main>
 </Layout>
