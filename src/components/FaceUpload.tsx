@@ -79,7 +79,7 @@ function FaceUploadDraft({ onApplyFace }: FaceUploadProps) {
     return (
         <>
                     <MotionDialogHeader>
-                        <MotionDialogTitle className="flex items-start text-xl font-normal leading-normal"> 
+                        <MotionDialogTitle className="flex items-start text-xl font-normal leading-normal">
                             {step === "upload" ? "Add your face" : "Make it fit"}
                         </MotionDialogTitle>
                     </MotionDialogHeader>
@@ -111,7 +111,7 @@ function FaceUploadDraft({ onApplyFace }: FaceUploadProps) {
 
                         <input
                             type="file"
-                            id={inputId}    
+                            id={inputId}
                             accept="image/png,image/jpeg,image/webp"
                             className="sr-only"
 
