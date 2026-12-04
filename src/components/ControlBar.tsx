@@ -1,6 +1,7 @@
 import { Check, ChevronDown, Pause, Play } from "lucide-react";
 import { useEffect, useRef } from "react";
 import FaceUpload from "./FaceUpload";
+import type { AppliedFace } from "./FaceImage";
 import type { Movement } from "./StickMe";
 
 type ControlBarProps = {
@@ -8,15 +9,17 @@ type ControlBarProps = {
   isPaused: boolean;
   onMovementChange: (movement: Movement) => void;
   onTogglePause: () => void;
+  onApplyFace: (face: AppliedFace) => void;
 };
 
-const movements: Movement[] = ["Idle", "Wave", "Dance"];
+const movements: Movement[] = ["Idle", "Wave"];
 
 export default function ControlBar({
   movement,
   isPaused,
   onMovementChange,
   onTogglePause,
+  onApplyFace,
 }: ControlBarProps) {
   const movementPicker = useRef<HTMLDetailsElement>(null);
 
@@ -59,7 +62,7 @@ export default function ControlBar({
       </div>
 
       <div className="contents sm:flex sm:items-center sm:gap-2">
-        <FaceUpload />
+        <FaceUpload onApplyFace={onApplyFace} />
         <details
           ref={movementPicker}
           className="relative w-32 min-w-0 shrink sm:hidden"

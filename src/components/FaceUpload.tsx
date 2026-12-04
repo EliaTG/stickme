@@ -6,18 +6,42 @@ import {
   MotionDialogTitle,
   MotionDialogBody,
   MotionDialogFooter,
-
+  MotionDialogClose,
 } from "./ui/motion-dialog";
 import { Plus, ImagePlus } from "lucide-react";
 import { useId, useState, useEffect } from "react";
 import FaceEditor from "./FaceEditor";
+import type { AppliedFace, FaceAdjustment } from "./FaceImage";
 
-export default function FaceUpload(){
+type FaceUploadProps = {
+    onApplyFace: (face: AppliedFace) => void;
+};
+
+const DEFAULT_ADJUSTMENT: FaceAdjustment = { scale: 100, rotation: 0 };
+
+export default function FaceUpload({ onApplyFace }: FaceUploadProps) {
+    return (
+        <MotionDialog animation="blur">
+            <MotionDialogTrigger asChild>
+                <button type="button" className="flex h-11 w-[138px] shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#F7F5F0] px-4 text-sm text-[#24211F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto">
+                    <Plus size={16} aria-hidden="true" />
+                    <span>Add face</span>
+                </button>
+            </MotionDialogTrigger>
+            <MotionDialogContent className="rounded-[22px] border border-neutral-200 bg-[#FAFAFA] p-6 text-left shadow-none">
+                <FaceUploadDraft onApplyFace={onApplyFace} />
+            </MotionDialogContent>
+        </MotionDialog>
+    );
+}
+
+function FaceUploadDraft({ onApplyFace }: FaceUploadProps) {
     const inputId = useId();
     const [error, setError] = useState("");
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [previewUrl, setPreviewUrl] = useState("");
     const [step, setStep] = useState<"upload" | "edit">("upload");
+    const [adjustment, setAdjustment] = useState(DEFAULT_ADJUSTMENT);
 
     useEffect(() => {
         if (!selectedFile) {
@@ -49,26 +73,11 @@ export default function FaceUpload(){
             return;
         }
         setSelectedFile(file);
+        setAdjustment(DEFAULT_ADJUSTMENT);
     }
 
-    return(
-        <MotionDialog
-            animation="blur"
-            onOpenChange={(isOpen) => {
-                if (!isOpen) {
-                    setError("");
-                    setSelectedFile(null);
-                    setStep("upload");
-                }
-            }}
-        >
-            <MotionDialogTrigger asChild>
-                <button type="button" className="flex h-11 w-[138px] shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#F7F5F0] px-4 text-sm text-[#24211F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto">
-                    <Plus size={16} aria-hidden="true" />
-                    <span>Add face</span>
-                </button>
-            </MotionDialogTrigger>
-            <MotionDialogContent className="rounded-[22px] border border-neutral-200 bg-[#FAFAFA] p-6 text-left shadow-none">
+    return (
+        <>
                     <MotionDialogHeader>
                         <MotionDialogTitle className="flex items-start text-xl font-normal leading-normal"> 
                             {step === "upload" ? "Add your face" : "Make it fit"}
@@ -121,7 +130,11 @@ export default function FaceUpload(){
                     </p>
                   </>
                 ) : (
-                    <FaceEditor imageUrl={previewUrl} />
+                    <FaceEditor
+                        imageUrl={previewUrl}
+                        adjustment={adjustment}
+                        onAdjustmentChange={setAdjustment}
+                    />
                 )}
                 </MotionDialogBody>
                 <MotionDialogFooter>
@@ -153,13 +166,20 @@ export default function FaceUpload(){
                         Back
                         </button>
 
-                        <button
-                        type="button"
-                        onClick={() => setStep("upload")}
-                        className="min-h-11 flex-[2.5] cursor-pointer rounded-full bg-[#24211F] px-5 py-3 text-sm text-white"
-                        >
-                        Use this face
-                        </button>
+                        <MotionDialogClose asChild>
+                            <button
+                                type="button"
+                                disabled={!selectedFile || !previewUrl}
+                                onClick={() => {
+                                    if (selectedFile && previewUrl) {
+                                        onApplyFace({ file: selectedFile, ...adjustment });
+                                    }
+                                }}
+                                className="min-h-11 flex-[2.5] cursor-pointer rounded-full bg-[#24211F] px-5 py-3 text-sm text-white"
+                            >
+                                Use this face
+                            </button>
+                        </MotionDialogClose>
                     </div>
                     )}
                 </MotionDialogFooter>
@@ -168,9 +188,6 @@ export default function FaceUpload(){
                     {error}
                 </p>
                 )}
-
-
-            </MotionDialogContent>
-        </MotionDialog>
+        </>
     );
 }

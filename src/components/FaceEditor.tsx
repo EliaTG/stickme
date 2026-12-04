@@ -1,13 +1,15 @@
-import { useId, useState } from "react";
-
+import { useId } from "react";
+import FaceImage, { type FaceAdjustment } from "./FaceImage";
 
 type FaceEditorProps = {
     imageUrl: string;
-}
-export default function FaceEditor( {imageUrl }: FaceEditorProps){
-    const [scale, setScale] = useState(100);
+    adjustment: FaceAdjustment;
+    onAdjustmentChange: (adjustment: FaceAdjustment) => void;
+};
+
+export default function FaceEditor({ imageUrl, adjustment, onAdjustmentChange }: FaceEditorProps) {
+    const { scale, rotation } = adjustment;
     const scaleId = useId();
-    const [rotation, setRotation] = useState(0);
     const rotationId = useId();
     return(
         <div className="space-y-4">
@@ -15,12 +17,9 @@ export default function FaceEditor( {imageUrl }: FaceEditorProps){
                 Adjust your face before using it.
             </p>
             <div className="flex h-64 items-center justify-center overflow-hidden rounded-xl bg-neutral-100">
-                <img
-                src={imageUrl}
-                alt="Face being edited"
-                className="max-h-full max-w-full object-contain"
-                style={{ transform: `rotate(${rotation}deg) scale(${scale / 100})`,}}
-                />
+                <svg viewBox="-37 -37 74 74" className="size-56 max-w-full" role="img" aria-label="Face preview">
+                    <FaceImage imageUrl={imageUrl} adjustment={adjustment} />
+                </svg>
             </div>
 
             <div>
@@ -34,7 +33,9 @@ export default function FaceEditor( {imageUrl }: FaceEditorProps){
                     min={50}
                     max={200}
                     value={scale}
-                    onChange={(event) => setScale(Number(event.currentTarget.value))}
+                    onChange={(event) =>
+                        onAdjustmentChange({ ...adjustment, scale: Number(event.currentTarget.value) })
+                    }
                     className="w-full accent-neutral-900"
                 />
             </div>
@@ -49,7 +50,9 @@ export default function FaceEditor( {imageUrl }: FaceEditorProps){
                     min={-45}
                     max={45}
                     value={rotation}
-                    onChange={(event) => setRotation(Number(event.currentTarget.value))}
+                    onChange={(event) =>
+                        onAdjustmentChange({ ...adjustment, rotation: Number(event.currentTarget.value) })
+                    }
                     className="w-full accent-neutral-900"
                 />
             </div>
