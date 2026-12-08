@@ -7,9 +7,11 @@ import type { Movement } from "./StickMe";
 type ControlBarProps = {
   movement: Movement;
   isPaused: boolean;
+  face: AppliedFace | null;
   onMovementChange: (movement: Movement) => void;
   onTogglePause: () => void;
   onApplyFace: (face: AppliedFace) => void;
+  onResetCharacter: () => void;
 };
 
 const movements: Movement[] = ["Idle", "Wave"];
@@ -17,9 +19,11 @@ const movements: Movement[] = ["Idle", "Wave"];
 export default function ControlBar({
   movement,
   isPaused,
+  face,
   onMovementChange,
   onTogglePause,
   onApplyFace,
+  onResetCharacter,
 }: ControlBarProps) {
   const movementPicker = useRef<HTMLDetailsElement>(null);
 
@@ -62,7 +66,7 @@ export default function ControlBar({
       </div>
 
       <div className="contents sm:flex sm:items-center sm:gap-2">
-        <FaceUpload onApplyFace={onApplyFace} />
+        <FaceUpload face={face} onApplyFace={onApplyFace} onResetCharacter={onResetCharacter} />
         <details
           ref={movementPicker}
           className="relative w-32 min-w-0 shrink sm:hidden"

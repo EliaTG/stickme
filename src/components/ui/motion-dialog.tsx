@@ -119,7 +119,7 @@ const MotionDialogOverlay: React.FC<
 
 const MotionDialogContent: React.FC<
     React.ComponentProps<typeof DialogPrimitive.Content & "div">
-> = ({ className, children, ...props }) => {
+> = ({ className, children, onCloseAutoFocus, ...props }) => {
     const { animation, show, isAnimating } = useContext(MotionDialogContext);
     const selectedVariants = useMemo(
         () => animationVariants[animation],
@@ -129,7 +129,7 @@ const MotionDialogContent: React.FC<
     return (
         <MotionDialogPortal>
             <MotionDialogOverlay />
-            <DialogPrimitive.Content data-slot="motion-dialog-content" asChild>
+            <DialogPrimitive.Content data-slot="motion-dialog-content" asChild onCloseAutoFocus={onCloseAutoFocus}>
                 <div
                     className="fixed inset-0 flex items-center justify-center z-50 p-4 pointer-events-none"
                     {...props}

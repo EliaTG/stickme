@@ -18,9 +18,15 @@ export default function StickMe() {
         <ControlBar
           movement={movement}
           isPaused={isPaused}
+          face={face}
           onMovementChange={setMovement}
           onTogglePause={() => setIsPaused((previous) => !previous)}
           onApplyFace={setFace}
+          onResetCharacter={() => {
+            setFace(null);
+            setMovement("Idle");
+            setIsPaused(false);
+          }}
         />
       </>
   );
